@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | StegoSecure{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <p class="tagline">PRIVATE • SECURE • SMART</p>
+
+    <h1>Steganography-Based<br>
+        Secure Image Communication System
+    </h1>
+
+    <p>
+        Hide confidential messages inside ordinary images
+        and communicate securely using image steganography
+        and encryption.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="{{ url_for('register') }}" class="btn">
+            Get Started
+        </a>
+
+        <a href="{{ url_for('about') }}" class="btn secondary">
+            Learn More
+        </a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h2>🔐 Encryption</h2>
+        <p>Protect your secret message using encryption.</p>
+    </div>
+
+    <div class="feature-card">
+        <h2>🖼️ Image Steganography</h2>
+        <p>Hide secret information inside an image.</p>
+    </div>
+
+    <div class="feature-card">
+        <h2>📩 Secure Communication</h2>
+        <p>Extract the hidden message using the correct password.</p>
+    </div>
+</section>
+
+{% endblock %}

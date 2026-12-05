@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}Extract Message | StegoSecure{% endblock %}
+
+{% block content %}
+
+<div class="form-card wide">
+    <h1>🔓 Extract Secret Message</h1>
+
+    <p>
+        Upload the image containing the hidden message.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('extract') }}"
+          enctype="multipart/form-data">
+
+        <label>Select Encoded Image</label>
+        <input type="file" name="image"
+               accept=".png"
+               required>
+
+        <label>Decryption Password</label>
+        <input type="password" name="secret"
+               placeholder="Enter the same password"
+               required>
+
+        <button type="submit" class="btn">
+            Extract Message
+        </button>
+    </form>
+
+    {% if message %}
+        <div class="result-card">
+            <h2>Extracted Message</h2>
+            <p>{{ message }}</p>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

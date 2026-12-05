@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+
+{% block title %}About | StegoSecure{% endblock %}
+
+{% block content %}
+
+<section class="about-section">
+    <h1>About StegoSecure</h1>
+
+    <p>
+        Steganography-Based Secure Image Communication System
+        is a web application designed to protect confidential
+        information by hiding messages inside digital images.
+    </p>
+
+    <h2>What is Steganography?</h2>
+    <p>
+        Steganography is the technique of hiding secret information
+        inside an ordinary file, such as an image, audio file,
+        or video.
+    </p>
+
+    <h2>Technologies Used</h2>
+    <ul>
+        <li>Python – Backend programming</li>
+        <li>Flask – Web application framework</li>
+        <li>HTML – Web page structure</li>
+        <li>CSS – Website design</li>
+        <li>JavaScript – Frontend interactions</li>
+        <li>SQLite – User database</li>
+        <li>LSB Algorithm – Hiding data inside image pixels</li>
+        <li>Fernet Encryption – Protecting secret messages</li>
+    </ul>
+
+    <h2>How Does It Work?</h2>
+    <ol>
+        <li>The user registers and logs in.</li>
+        <li>The user uploads an original image.</li>
+        <li>The secret message is encrypted.</li>
+        <li>The encrypted message is hidden in image pixels.</li>
+        <li>The encoded image is downloaded.</li>
+        <li>The receiver uploads the image and enters the password.</li>
+        <li>The hidden message is extracted and decrypted.</li>
+    </ol>
+</section>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+# Python temporary files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Database
+*.db
+*.sqlite3
+
+# User uploads
+uploads/
+
+# Environment variables
+.env
+
+# Editor files
+.vscode/
+
+# System files
+.DS_Store

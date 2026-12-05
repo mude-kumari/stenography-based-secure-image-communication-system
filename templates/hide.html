@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}Hide Message | StegoSecure{% endblock %}
+
+{% block content %}
+
+<div class="form-card wide">
+    <h1>🔒 Hide Secret Message</h1>
+
+    <p>
+        Upload an image and enter the message you want to hide.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('hide') }}"
+          enctype="multipart/form-data">
+
+        <label>Select Original Image</label>
+        <input type="file" name="image"
+               accept=".png,.jpg,.jpeg,.bmp"
+               required>
+
+        <label>Secret Message</label>
+        <textarea name="message"
+                  rows="5"
+                  placeholder="Enter your secret message"
+                  required></textarea>
+
+        <label>Encryption Password</label>
+        <input type="password" name="secret"
+               placeholder="Enter a password"
+               minlength="8" required>
+
+        <button type="submit" class="btn">
+            Encrypt and Hide Message
+        </button>
+    </form>
+
+    <p class="note">
+        Note: Keep your password safe. You will need the same
+        password to extract the hidden message.
+    </p>
+</div>
+
+{% endblock %}

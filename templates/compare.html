@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block title %}Compare Images | StegoSecure{% endblock %}
+
+{% block content %}
+
+<div class="form-card wide">
+    <h1>🖼️ Image Comparison</h1>
+
+    <p>
+        Upload both images to calculate their pixel similarity.
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('compare') }}"
+          enctype="multipart/form-data">
+
+        <label>Original Image</label>
+        <input type="file" name="original"
+               accept=".png,.jpg,.jpeg,.bmp"
+               required>
+
+        <label>Encoded Image</label>
+        <input type="file" name="encoded"
+               accept=".png"
+               required>
+
+        <button type="submit" class="btn">
+            Compare Images
+        </button>
+    </form>
+
+    {% if result is defined and result is not none %}
+        <div class="result-card">
+            <h2>Comparison Result</h2>
+            <p class="result-number">{{ result }}%</p>
+            <p>Pixel similarity between the two images.</p>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | StegoSecure{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+    <h1>Welcome to StegoSecure</h1>
+    <p>Select an operation to continue.</p>
+
+    <div class="dashboard-grid">
+
+        <a href="{{ url_for('hide') }}" class="feature-card">
+            <h2>🔒 Hide Message</h2>
+            <p>Encrypt and hide a secret message inside an image.</p>
+            <span>Open →</span>
+        </a>
+
+        <a href="{{ url_for('extract') }}" class="feature-card">
+            <h2>🔓 Extract Message</h2>
+            <p>Retrieve a hidden message from an encoded image.</p>
+            <span>Open →</span>
+        </a>
+
+        <a href="{{ url_for('compare') }}" class="feature-card">
+            <h2>🖼️ Compare Images</h2>
+            <p>Compare the original image with the encoded image.</p>
+            <span>Open →</span>
+        </a>
+
+        <a href="{{ url_for('about') }}" class="feature-card">
+            <h2>ℹ️ About Project</h2>
+            <p>Learn how this secure communication system works.</p>
+            <span>Read More →</span>
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}
